@@ -18,14 +18,16 @@ cd "$repo_name"
 ../scripts/create_files.sh
 ../scripts/create_tests.sh
 ../scripts/create_docs.sh
-git add .
-git commit -m "Placeholder files"
 
 # Install packages
 uv sync
 
+# Commit
+git add .
+git commit -m "Placeholder files + uv.lock"
+
 # Show files
 tree
 
-# Run test
+# Run test to validate compilation
 uv run pytest tests/test_${repo_name}_hidden.py -v
